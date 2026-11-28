@@ -1,5 +1,7 @@
 # frozen_string_literal: true
 
+require "simplecov"
+SimpleCov.start
 require "wahoo"
 require "tempfile"
 require "webmock/rspec"

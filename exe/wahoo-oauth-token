@@ -3,11 +3,13 @@
 
 require "wahoo"
 require "webrick"
+require "webrick/https"
+require "openssl"
 require "cgi"
 
 PORT = (ENV["WAHOO_AUTH_PORT"] || 8080).to_i
-REDIRECT = "http://localhost:#{PORT}/callback"
-SCOPE = ENV["WAHOO_SCOPE"] || "user_read workouts_read routes_read plans_read power_zones_read offline_data"
+REDIRECT = "https://localhost:#{PORT}/callback"
+SCOPE = ENV["WAHOO_SCOPE"] || "user_read workouts_read routes_read plans_read power_zones_read offline_data workouts_write"
 
 Wahoo.configure do |c|
   c.client_id     = ENV.fetch("WAHOO_CLIENT_ID")
@@ -23,7 +25,25 @@ puts
 
 system("open '#{url}'") || system("xdg-open '#{url}'") rescue nil
 
-server = WEBrick::HTTPServer.new(Port: PORT, Logger: WEBrick::Log.new(File::NULL), AccessLog: [])
+key = OpenSSL::PKey::RSA.new(2048)
+cert = OpenSSL::X509::Certificate.new
+cert.version = 2
+cert.serial = 1
+cert.subject = OpenSSL::X509::Name.parse("/CN=localhost")
+cert.issuer = cert.subject
+cert.public_key = key.public_key
+cert.not_before = Time.now
+cert.not_after = Time.now + 3600
+cert.sign(key, OpenSSL::Digest.new("SHA256"))
+
+server = WEBrick::HTTPServer.new(
+  Port: PORT,
+  Logger: WEBrick::Log.new(File::NULL),
+  AccessLog: [],
+  SSLEnable: true,
+  SSLCertificate: cert,
+  SSLPrivateKey: key
+)
 
 trap("INT") { server.shutdown }
 

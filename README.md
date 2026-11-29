@@ -1,4 +1,6 @@
-# wahoo-ruby
+# Wahoo Ruby Client
+
+[![Ruby](https://github.com/swswiss/wahoo/actions/workflows/main.yml/badge.svg)](https://github.com/swswiss/wahoo/actions/workflows/main.yml)
 
 A complete Ruby client for the [Wahoo Cloud API](https://cloud-api.wahooligan.com/).
 OAuth 2.0 (standard + PKCE), full CRUD for workouts, routes, plans, power zones

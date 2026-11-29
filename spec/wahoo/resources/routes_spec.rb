@@ -36,7 +36,6 @@ RSpec.describe Wahoo::Resources::Routes do
 
   describe "#create" do
     it "sends the file as a base64 data-uri" do
-      # un fișier temporar de test
       file = Tempfile.new(["route", ".fit"])
       file.write("FIT_FILE_CONTENT")
       file.rewind
@@ -44,7 +43,6 @@ RSpec.describe Wahoo::Resources::Routes do
       stub = stub_request(:post, "https://api.wahooligan.com/v1/routes")
         .with { |req|
           body = JSON.parse(req.body)
-          # verificăm că fișierul e trimis ca data-uri base64
           body["route"]["file"].start_with?("data:application/vnd.fit;base64,") &&
             body["route"]["name"] == "My route"
         }

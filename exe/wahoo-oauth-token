@@ -19,7 +19,7 @@ end
 
 url = Wahoo::OAuth.authorize_url(scope: SCOPE)
 
-puts "\nDeschide în browser (sau se deschide automat):"
+puts "\nOpen in browser (or it is automatically opened):"
 puts url
 puts
 
@@ -51,16 +51,16 @@ server.mount_proc "/callback" do |req, res|
   code = req.query["code"]
   if code
     tokens = Wahoo::OAuth.exchange_code(code)
-    puts "\n✓ Token primit!\n\n"
+    puts "\n✓ Received token!\n\n"
     puts "access_token:  #{tokens.access_token}"
     puts "refresh_token: #{tokens.refresh_token}"
     puts "expires_in:    #{tokens.expires_in}"
-    res.body = "<h2>Gata! Poți închide tab-ul și întoarce-te la terminal.</h2>"
+    res.body = "<h2>Done! You can close the tab and return at terminal.</h2>"
     Thread.new { sleep 1; server.shutdown }
   else
-    res.body = "<h2>Lipsește codul. Încearcă din nou.</h2>"
+    res.body = "<h2>The code is missing. Try again.</h2>"
   end
 end
 
-puts "Aștept callback-ul pe #{REDIRECT} ...\n"
+puts "Wait for the callback #{REDIRECT} ...\n"
 server.start

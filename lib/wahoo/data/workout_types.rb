@@ -1,8 +1,6 @@
 # frozen_string_literal: true
 
 module Wahoo
-  # Constante din documentație: tipuri de workout, locații, familii.
-  # Folosești ex. Wahoo::Data::WORKOUT_TYPES[0] => "BIKING".
   module Data
     WORKOUT_TYPES = {
       0 => "BIKING", 1 => "RUNNING", 2 => "FE", 3 => "RUNNING_TRACK",

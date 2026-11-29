@@ -19,7 +19,6 @@ module Wahoo
     def uploads;     @uploads     ||= Resources::Uploads.new(@connection); end
     def permissions; @permissions ||= Resources::Permissions.new(@connection); end
 
-    # revocă accesul (shortcut)
     def deauthorize
       permissions.revoke
     end

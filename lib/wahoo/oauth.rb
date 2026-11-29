@@ -96,7 +96,7 @@ module Wahoo
     def require_config!
       cfg = Wahoo.configuration
       if cfg.client_id.nil?
-        raise Wahoo::ConfigurationError.new("Setează client_id cu Wahoo.configure")
+        raise Wahoo::ConfigurationError.new("Set client_id to Wahoo.configure")
       end
       cfg
     end

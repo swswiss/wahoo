@@ -14,14 +14,14 @@ RSpec.describe "Wahoo::OAuth PKCE" do
     it "generates a random string" do
       v = Wahoo::OAuth.generate_code_verifier
       expect(v).to be_a(String)
-      expect(v.length).to be >= 43        # minimul cerut de standardul PKCE
-      expect(v).not_to include("=")        # fără padding
+      expect(v.length).to be >= 43
+      expect(v).not_to include("=")
     end
 
     it "generates a different verifier each time" do
       v1 = Wahoo::OAuth.generate_code_verifier
       v2 = Wahoo::OAuth.generate_code_verifier
-      expect(v1).not_to eq(v2)             # random de fiecare dată
+      expect(v1).not_to eq(v2)
     end
   end
 
@@ -38,7 +38,7 @@ RSpec.describe "Wahoo::OAuth PKCE" do
       verifier = "fixed_verifier"
       c1 = Wahoo::OAuth.code_challenge_for(verifier)
       c2 = Wahoo::OAuth.code_challenge_for(verifier)
-      expect(c1).to eq(c2)                 # același verifier → același challenge
+      expect(c1).to eq(c2)
     end
 
     it "different verifiers give different challenges" do

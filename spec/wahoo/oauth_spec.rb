@@ -18,7 +18,6 @@ RSpec.describe Wahoo::OAuth do
       expect(url).to start_with("https://api.wahooligan.com/oauth/authorize")
       expect(url).to include("client_id=my_id")
       expect(url).to include("response_type=code")
-      # redirect_uri și scope sunt URL-encoded, deci verificăm fragmente
       expect(url).to include("redirect_uri=https%3A%2F%2Fmyapp.com%2Fcallback")
       expect(url).to include("scope=user_read+workouts_read")
     end
@@ -103,7 +102,7 @@ RSpec.describe Wahoo::OAuth do
       tokens = Wahoo::OAuth::Tokens.new(
         access_token: "x",
         expires_in: 7200,
-        created_at: Time.now.to_i - 10_000   # acum 10000 secunde, mai mult decât expires_in
+        created_at: Time.now.to_i - 10_000
       )
       expect(tokens.expired?).to be(true)
     end

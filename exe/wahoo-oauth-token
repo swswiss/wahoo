@@ -9,7 +9,7 @@ require "cgi"
 
 PORT = (ENV["WAHOO_AUTH_PORT"] || 8080).to_i
 REDIRECT = "https://localhost:#{PORT}/callback"
-SCOPE = ENV["WAHOO_SCOPE"] || "user_read workouts_read routes_read plans_read power_zones_read offline_data workouts_write"
+SCOPE = ENV["WAHOO_SCOPE"] || "user_read user_write workouts_read routes_read plans_read power_zones_read power_zones_write offline_data workouts_write"
 
 Wahoo.configure do |c|
   c.client_id     = ENV.fetch("WAHOO_CLIENT_ID")

@@ -32,6 +32,14 @@ module Wahoo
         get_one("/v1/workouts/#{workout_id}/workout_summary", model: Models::WorkoutSummary)
       end
 
+      def create_summary(workout_id, **attrs)
+        post_model(
+          "/v1/workouts/#{workout_id}/workout_summary",
+          { workout_summary: attrs },
+          model: Models::WorkoutSummary
+        )
+      end
+
       private
 
       def wrap(attrs) = { workout: attrs }

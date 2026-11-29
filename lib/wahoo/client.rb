@@ -5,7 +5,7 @@ module Wahoo
     attr_reader :access_token
 
     def initialize(access_token:, max_retries: nil, retry_backoff: nil)
-      raise ArgumentError, "access_token lipsește" if access_token.nil?
+      raise ArgumentError, "access_token missing" if access_token.nil?
       @access_token = access_token
       @connection = Connection.new(access_token: access_token,
                                    max_retries: max_retries, retry_backoff: retry_backoff)

@@ -33,6 +33,7 @@ module Wahoo
       end
 
       def create_summary(workout_id, **attrs)
+        warn "[wahoo] create_summary is deprecated; use client.uploads.create (workout file uploads) instead"
         post_model(
           "/v1/workouts/#{workout_id}/workout_summary",
           { workout_summary: attrs },

@@ -5,7 +5,7 @@
 
 A Ruby client for the [Wahoo Cloud API](https://cloud-api.wahooligan.com/).
 OAuth 2.0 (standard + PKCE), workouts, routes, plans, power zones, the user,
-file uploads and webhooks — with first-class models, automatic pagination,
+file uploads and webhooks with first-class models, automatic pagination,
 unit conversions, and automatic retries.
 
 ## Installation
@@ -27,7 +27,7 @@ end
 ```
 
 Register your redirect URI in the [Wahoo developer portal](https://developers.wahooligan.com)
-— it must match `redirect_uri` exactly.
+It must match `redirect_uri` exactly.
 
 ## Authentication
 
@@ -39,7 +39,7 @@ tokens = Wahoo::OAuth.exchange_code(params[:code])   # in your callback
 tokens = Wahoo::OAuth.refresh(tokens.refresh_token) if tokens.expired?
 ```
 
-### PKCE (public apps — set "Confidential? = No" in the portal)
+### PKCE (public apps, set "Confidential? = No" in the portal)
 
 ```ruby
 verifier  = Wahoo::OAuth.generate_code_verifier
@@ -129,7 +129,7 @@ end
   helpers convert them.
 - Workouts you **create** via the API are owned by your app
   (`fitness_app_id > 1000`) and won't appear in the Wahoo mobile app the same
-  way device-recorded workouts do — this is Wahoo's policy, not a bug.
+  way device-recorded workouts do, this is Wahoo's policy, not a bug.
 - `routes`, `plans` and `power_zones` list only the records **your app**
   created, not ones created in the Wahoo app.
 - Sandbox apps have low rate limits; production apps require Wahoo review.
